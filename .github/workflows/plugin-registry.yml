@@ -1,0 +1,38 @@
+name: Plugin registry qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/plugin-registry-*']
+    paths: ['services/plugin-catalog/**', 'scripts/qualify-plugin-registry.mjs', 'scripts/plugin-catalog.test.mjs', '.github/workflows/plugin-registry.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm catalog:check
+      - name: Download reviewed public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.5.0 --repo JoyhouseLabs/joyhouse-dsh-knowledge --pattern joyhouse-dsh-knowledge-0.5.0.tgz --dir "$RUNNER_TEMP/plugin-release"
+      - name: Install exact official Harness
+        run: npm install --prefix "$RUNNER_TEMP/official-harness" @deepseek-ai/dsh@0.2.2-rc.1
+      - name: Qualify index, registry, install, HTTP and reinstall
+        env:
+          DSH_CLI: ${{ runner.temp }}/official-harness/node_modules/@deepseek-ai/dsh/lib/bin.js
+        run: node scripts/qualify-plugin-registry.mjs "$RUNNER_TEMP/plugin-release/joyhouse-dsh-knowledge-0.5.0.tgz" "$RUNNER_TEMP/plugin-registry-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugin-registry-qualification
+          path: ${{ runner.temp }}/plugin-registry-report.json

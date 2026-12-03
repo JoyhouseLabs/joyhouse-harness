@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
+  "source": {
+    "path": "upstream/deepseek-harness",
+    "commit": "ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c",
+    "version": "0.2.2-rc.2"
+  },
+  "runtime": {
+    "package": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.2",
+    "release": {
+      "repository": "https://github.com/JoyhouseLabs/joyhouse-harness-runtime",
+      "tag": "dsh-0.2.2-rc.2-433547440331",
+      "commit": "df35064b4ae9187269f936052bc002b9805919dc",
+      "assets": {
+        "deepseek-harness-pkg-linux.zip": "sha256:dfeebde32ed3f7312dacd49bf5d05b1ad3872cc752cd4ba974a02bad17765eb9",
+        "deepseek-harness-pkg-macos-arm64.zip": "sha256:9846a3f8da64162de3e7952363dfd7553bab86bb5637d017bfcf7f4e7b5f6fa5",
+        "deepseek-harness-pkg-macos-x64.zip": "sha256:f638d62ffcbc2c23fa74795fec51f92cc4bf4f40db8dc3a6c9098a6f6d91bb00",
+        "deepseek-harness-pkg-windows.zip": "sha256:3cd689eaedaf2bf35b41c1fa893098269968a8f075fd35c337ef62eeaaccff28"
+      }
+    }
+  },
+  "product": {
+    "plugin": "@joyhouse/dsh-workbench",
+    "version": "0.4.6",
+    "gateway": {
+      "contractVersion": 1,
+      "provider": "joyhouse",
+      "displayName": "JoyHouse Gateway",
+      "credentialRef": "JOYHOUSE_GATEWAY_TOKEN",
+      "protocol": "openai-completions",
+      "gatewayBaseUrl": null,
+      "controlPlaneUrl": null,
+      "models": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek Chat",
+          "contextWindow": 131072,
+          "maxTokens": 8192
+        },
+        {
+          "id": "deepseek-reasoner",
+          "name": "DeepSeek Reasoner",
+          "contextWindow": 131072,
+          "maxTokens": 32768
+        }
+      ]
+    },
+    "extensions": [
+      {
+        "plugin": "@joyhouse/dsh-knowledge",
+        "version": "0.5.3",
+        "path": "packages/joyhouse-dsh-knowledge"
+      },
+      {
+        "plugin": "@joyhouse/dsh-creator",
+        "version": "0.2.4",
+        "path": "packages/joyhouse-dsh-creator"
+      }
+    ]
+  }
+}

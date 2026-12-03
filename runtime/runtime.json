@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/JoyhouseLabs/joyhouse-harness-runtime",
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c"
+  },
+  "nodeVersion": "24.21.0",
+  "npmVersion": "11.19.0"
+}

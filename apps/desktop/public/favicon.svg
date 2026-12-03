@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="joyhouse-bg" x1="8" y1="5" x2="56" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17484B"/>
+      <stop offset="0.56" stop-color="#0A2932"/>
+      <stop offset="1" stop-color="#081725"/>
+    </linearGradient>
+    <linearGradient id="joyhouse-line" x1="11" y1="12" x2="52" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8AF2D4"/>
+      <stop offset="1" stop-color="#5DB8F4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#joyhouse-bg)"/>
+  <path d="M11.5 29.5 32 11.8l20.5 17.7" fill="none" stroke="url(#joyhouse-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.5 27.8v23h33v-23" fill="none" stroke="#B8FFF0" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.5 28v10.5c0 4-2 6-5.8 6-1.9 0-3.4-.6-4.5-1.7" fill="none" stroke="#F4FFFC" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M34 28v16.5M45 28v16.5M34 36.2h11" fill="none" stroke="#F4FFFC" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="50.5" cy="13.5" r="2.5" fill="#8AF2D4"/>
+</svg>

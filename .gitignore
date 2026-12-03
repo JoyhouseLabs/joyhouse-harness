@@ -1,0 +1,15 @@
+node_modules/
+lib/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Private cloud-sync data and device connections
+services/library-sync/data/
+data/
+*.joyhouse-connection.json

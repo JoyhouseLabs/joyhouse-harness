@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "edition": "life",
+  "name": "Joyhouse Life OS",
+  "identifier": "io.github.hairyf.deepseek-harness-desktop",
+  "home": ".dsh",
+  "devHome": ".dsh.dev",
+  "homeEnv": "DSH_HOME",
+  "port": 3080,
+  "devPort": 3081,
+  "vitePort": 1420,
+  "hmrPort": 1421,
+  "releaseRepo": ""
+}

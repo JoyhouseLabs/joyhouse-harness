@@ -1,0 +1,69 @@
+packages:
+  - packages/*
+  - apps/desktop
+
+shellEmulator: true
+
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 525600
+
+patchedDependencies:
+  bumpp: apps/desktop/patches/bumpp.patch
+
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+
+peerDependencyRules:
+  allowedVersions:
+    react: '19'
+    react-dom: '19'
+    react-i18next: '17'
+
+catalog:
+  '@antfu/eslint-config': ^9.3.0
+  '@deepseek-ai/cordis': 4.1.0
+  '@deepseek-ai/dsh-client-ui-layout': 0.2.2-rc.2
+  '@deepseek-ai/dsh-client-ui-sidebar': 0.2.2-rc.2
+  '@deepseek-ai/dsh-client-ui-slots': 0.2.2-rc.2
+  '@eslint-react/eslint-plugin': ^5.18.6
+  '@gravity-ui/icons': ^2.21.0
+  '@hairy/react-lib': ^1.52.0
+  '@hairy/utils': ^1.52.0
+  '@heroui/react': ^3.2.4
+  '@heroui/styles': ^3.2.4
+  '@overlastic/react': ^0.9.0
+  '@tailwindcss/postcss': 4.1.11
+  '@tailwindcss/vite': 4.1.11
+  '@tanstack/react-query': ^5.101.4
+  '@tauri-apps/api': ^2.11.1
+  '@tauri-apps/cli': ^2.11.4
+  '@types/node': ^22.10.0
+  '@types/react': 18.3.31
+  '@types/react-dom': ^19.2.4
+  '@vitejs/plugin-react': ^4.6.0
+  babel-plugin-react-compiler: ^1.0.0
+  bumpp: 12.2.1
+  eslint: ^10.8.1
+  eslint-plugin-react-refresh: ^0.5.4
+  i18next: ^26.3.6
+  knip: ^6.32.2
+  react: 18.3.1
+  react-dom: ^19.2.8
+  react-i18next: ^17.0.11
+  react-if-lite: ^0.1.0
+  react-use: ^17.6.1
+  tailwind-variants: ^3.3.1
+  tailwindcss: 4.1.11
+  tsdown: 0.22.2
+  typescript: 5.8.3
+  valtio-define: ^1.4.1
+  vite: ^7.0.4
+  vitest: ^4.1.11
+catalogs:
+  conflicts_react_h19_2_8:
+    react: ^19.2.8
+  conflicts_@types/react_h19_2_18:
+    '@types/react': ^19.2.18
+  conflicts_typescript_t5_8_3:
+    typescript: ~5.8.3
